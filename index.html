@@ -8774,6 +8774,12 @@ exploreNav.addEventListener('focusout',e=>{
  if(e.relatedTarget&&!exploreNav.contains(e.relatedTarget))setExplore(false);
 });
 const guide=$('#guide');
+for(const dialog of [materials,guide]){
+ dialog.querySelector('.x').addEventListener('click',event=>{
+  event.preventDefault();
+  dialog.close();
+ });
+}
 $('#help').addEventListener('click',()=>{
  exploreToggle.focus({preventScroll:true});setExplore(false);guide.showModal();
 });
