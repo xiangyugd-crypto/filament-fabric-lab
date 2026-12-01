@@ -160,8 +160,8 @@ output{font-variant-numeric:tabular-nums}.tension-title h2{margin:0}.meter{displ
 <button id="skirtTab" role="tab" aria-controls="skirtPanel" aria-selected="false" tabindex="-1">短裙</button>
 </div>
 <div id="stockingPanel" role="tabpanel" aria-labelledby="stockingTab">
-<fieldset class="choice-group"><legend>丝袜颜色</legend><div id="dyeChoices" class="dye-choices"></div></fieldset><h2 class="choice-title">织法与材质</h2><div class="swatches" id="stockingSwatches"></div><p class="material-behavior" id="hosieryBehavior"></p><label class="show-skin"><input type="checkbox" id="bareSkin">只看皮肤</label>
-<section class="group settings"><h2>材质调节</h2><label for="denier">纱线粗细<output id="denValue" for="denier">20 D</output></label><input type="range" id="denier" min="8" max="60" step="1" value="20" style="--fill: 23.076923076923077%;"><label for="elastic">弹性<output id="elasticValue" for="elastic">65%</output></label><input type="range" id="elastic" min="20" max="95" value="65" style="--fill: 60%;"></section>
+<fieldset class="choice-group"><legend>丝袜颜色</legend><div id="dyeChoices" class="dye-choices"></div></fieldset><h2 class="choice-title">织法与材质</h2><div class="swatches" id="stockingSwatches"></div><p class="material-behavior" id="hosieryBehavior"></p><label class="show-skin"><input type="checkbox" id="bareSkin">只看皮肤</label><label class="show-skin"><input type="checkbox" id="skirtToggle" checked>顯示短裙</label>
+<section class="group settings"><h2>材质调节</h2><label for="denier">纱线粗细<output id="denValue" for="denier">20 D</output></label><input type="range" id="denier" min="0" max="180" step="1" value="20" style="--fill: 11.11111111111111%;"><label for="elastic">弹性<output id="elasticValue" for="elastic">65%</output></label><input type="range" id="elastic" min="20" max="95" value="65" style="--fill: 60%;"></section>
 <section class="group feedback"><div class="tension-title"><h2>拉伸张力</h2><output id="strain">0%</output></div><div class="meter" aria-hidden="true"></div><p id="condition"><i></i><span>织物完好</span></p></section>
 </div><div id="skirtPanel" role="tabpanel" aria-labelledby="skirtTab" hidden=""><fieldset class="choice-group"><legend>裙形</legend><div id="cutChoices" class="cut-choices"></div></fieldset><fieldset class="choice-group"><legend>裙面染色</legend><div id="shadeChoices" class="dye-choices"></div></fieldset><h2 class="choice-title">面料与底色</h2><div class="swatches" id="skirtSwatches"></div><p class="material-behavior" id="skirtBehavior"></p></div>
 </dialog><dialog id="guide"><form method="dialog"><button class="x" aria-label="关闭"><svg><use href="#closeIcon"></use></svg></button><div class="english">Filament</div><h2>操作指南</h2><dl><dt>戳按与回弹</dt><dd>选择「戳按」，按住腿、脚底或裙面逐渐加力，松手观察回弹。压感笔可直接控制力度。在材质面板勾选「只看皮肤」可观察裸肤。</dd><dt>拉扯检验</dt><dd>选择「拉扯」后按住并拖动丝袜或短裙。工具栏下的百分比表示相对张力。横拉、斜拉或提起裙摆可观察不同方向的阻力，越靠近腰头，位移越小。松手后织物回落或回缩，反复拉扯也会保留原有织纹。</dd><dt>撕扯织物</dt><dd>选择「撕扯」，按住完好纱面或破口边缘，向旁边轻拖。松手后，织物会回弹并重新贴合腿面。</dd><dt>牵动裙摆</dt><dd>选择「撕扯」，捏住裙摆下缘向侧面拖动，观察附近的褶皱展开。松手后，裙摆会落下并逐渐收稳。</dd><dt>站姿与搭配</dt><dd>点「站姿」切换姿态。在左下角打开材质面板，可搭配丝袜织法与颜色，或单独更换短裙面料和裙形。</dd><dt>旋转模型</dt><dd>点「旋转」后拖动模型或空白背景，可水平环绕、上下俯仰。「脚底」会对准两脚的足底，再点一次回到全景。也可在模型上用鼠标右键或按住 Shift 拖动。<span class="guide-views"><button type="button" data-view="0">回到正面</button><button type="button" data-view="1">查看侧面</button></span></dd><dt>放大与移动</dt><dd>鼠标指向细节并滚动可连续缩放，按住中键或 Alt 拖动可平移。触屏用双指开合缩放、并拢滑动平移。点右下角的扳手可调节倍率或回到全景。键盘聚焦模型后按 +、− 缩放，0 复位。</dd><dt>观察抽丝</dt><dd>越接近极限，织物的摩擦声越紧。超过材质承受范围，丝袜和裙面会沿各自的织纹破裂。切换视角可观察破口，点按画面下方的「复原」即可复原。弯箭头可撤销最近一次破损，也可按 Ctrl / ⌘ + Z。扳手设置里可以调整风、侧光、声音和触觉。</dd><dt>键盘操作</dt><dd>用 Tab 聚焦模型，方向键旋转视角。按住空格抓住织物，用方向键拉伸，松开空格释放。拉伸时按 1 可固定手套，再按一次松开。按 R 或 2 修复。</dd></dl><button class="repair">开始体验</button></form></dialog>
@@ -4264,9 +4264,12 @@ renderer.setClearColor(0x000000,0);
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 const wardrobe=createTextiles(renderer);
 const fabric={color:0,dye:0,skirt:0,shade:0,cut:0,denier:20,elastic:65};
-const dyes=[['原色',null],['墨黑',[24,23,28]],['珍珠白',[239,235,226]],['薄荷绿',[103,222,177]],['芭比粉',[247,58,158]],['勃艮第红',[132,28,58]],['钴蓝',[43,82,215]],['可可棕',[111,71,53]]];
+const dyes=[['原色',null],['墨黑',[24,23,28]],['珍珠白',[239,235,226]],['薄荷绿',[103,222,177]],['芭比粉',[247,58,158]],['勃艮第红',[132,28,58]],['钴蓝',[43,82,215]],['可可棕',[111,71,53]],
+ // Local palette: Japanese skin tones, misty grey, wine, and a live custom colour.
+ ['自然膚',[204,171,150]],['Clear Nude',[226,196,172]],['Pink Beige',[229,188,176]],['Retro Beige',[199,154,120]],['霧灰',[115,115,120]],['酒紅',[115,18,33]],['自訂色',[204,170,150]]];
 const cuts=['经典百褶','利落 A 字','花苞裙','不对称斜摆'];
 const inspectionLight={value:0};
+const skirtOn={value:1};
 const skirtUniforms={inspectionLight,skirtStyle:{value:0},cutStyle:{value:0},panelDye:{value:new THREE.Vector3()},panelTint:{value:new THREE.Vector3()},tintReference:{value:0},tartanTile:{value:wardrobe.skirts[1].map},woolTile:{value:wardrobe.brushedWool}};
 const body=new THREE.Group();scene.add(body);
 const torsoHeight=3.92;
@@ -4328,7 +4331,7 @@ void main(){
 }`;
 // A footprint filter fades yarn detail above the pixel sampling frequency.
 const common=`
-uniform float inspectionLight; uniform sampler2D edgeTexture; varying vec3 vLocal; varying vec2 vUv; varying vec3 vPoint; varying vec3 vNormal;
+uniform float inspectionLight; uniform float skirtOn; uniform sampler2D edgeTexture; varying vec3 vLocal; varying vec2 vUv; varying vec3 vPoint; varying vec3 vNormal;
 const float tau=6.2831853;
 float band(float phase){return cos(phase*tau)*exp(-3.2*pow(fwidth(phase),2.));}
 float hash(vec2 p){p=fract(p*vec2(.1031,.11369));p+=dot(p,p.yx+19.19);return fract((p.x+p.y)*p.x);}
@@ -4342,7 +4345,7 @@ float hemLight(vec3 p){
  float legacy=.50+.36*smoothstep(-.018,.11+air*.36,below)+.14*smoothstep(.012,.05+.18*air,below);
  float penumbra=.10+.59*air;
  float opening=.52+.12*air+.43*smoothstep(-penumbra,.25+penumbra,below)+.05*smoothstep(0.,penumbra,below);
- return mix(legacy,min(1.,opening),smoothstep(2.64,2.99,p.y));
+ return mix(1.,mix(legacy,min(1.,opening),smoothstep(2.64,2.99,p.y)),skirtOn);
 }
 // Studio lamps stay in world space. Only the viewing vector follows the camera.
 vec3 studioDirection(vec3 direction){return normalize(direction*mat3(viewMatrix));}
@@ -4577,7 +4580,7 @@ void main(){
  vec4 detail=knitDetail(vUv);
  if(riseChart.z>0.)detail=mix(detail,knitDetail(riseChart.xy),riseChart.z);
  float knit=detail.x,loops=detail.y,slub=detail.z,wale=detail.w;
- float base=.246+.0060*denier;
+ float base=min(1.,.246+.0060*denier);
  float density=1.-pow(1.-base,1./max(.20,pow(facing,.71)));
  float pull=clamp(elongation,0.,5.),retained=fiberRetention(pull);
  density+=.039*knit+.083*slub+.115*loops;
@@ -4591,7 +4594,7 @@ void main(){
  tangent-=Nlight*dot(tangent,Nlight);
  vec3 W=tangent/max(length(tangent),1.e-12);
  vec3 restAxis=yarnAxis-Nlight*dot(yarnAxis,Nlight);
- float relaxed=smoothstep(2.85,3.12,vLocal.y)*(1.-smoothstep(.03,.30,elongation));
+ float relaxed=skirtOn*smoothstep(2.85,3.12,vLocal.y)*(1.-smoothstep(.03,.30,elongation));
  if(length(restAxis)>.1)W=normalize(mix(W,normalize(restAxis)*(dot(restAxis,W)<0.?-1.:1.),relaxed));
  vec3 T=cross(W,Nlight);
  vec3 softbox=normalize(mix(vec3(-.57+.29*sin(silkPhase),.44,.96),keyLight(),inspectionLight));
@@ -4649,13 +4652,13 @@ void main(){
  float glints=clamp(1.+.40*knit+.85*loops+.34*slub,.52,1.55);
  float fray=(1.-damage.b)*intact;
  float gloss=mix(1.,.48,ivory)*(1.-.26*patterned);
- C+=gloss*((1.-.48*smoothstep(2.77,3.26,vLocal.y)*smoothstep(.18,.80,N.z))*(vec3(.213,.201,.207)*soft+vec3(.154,.147,.148)*silk)*glints+vec3(.10,.26,.29)*rim);
+ C+=gloss*((1.-.48*skirtOn*smoothstep(2.77,3.26,vLocal.y)*smoothstep(.18,.80,N.z))*(vec3(.213,.201,.207)*soft+vec3(.154,.147,.148)*silk)*glints+vec3(.10,.26,.29)*rim);
  C+=fray*(vec3(.072,.069,.071)+vec3(.24,.22,.21)*(soft+rim+.40*grazing)*glints);
  C*=hemLight(vLocal)*seatContact(vLocal,N);
  gl_FragColor=vec4(C,clamp(density*intact,0.,.98));
 }`;
 function surfaceMaterial(fragmentShader,uniforms,extra={}){
- return new THREE.ShaderMaterial({vertexShader,fragmentShader,uniforms:{...uniforms,inspectionLight},...extra});
+ return new THREE.ShaderMaterial({vertexShader,fragmentShader,uniforms:{...uniforms,inspectionLight,skirtOn},...extra});
 }
 // Sagittal landmarks specify the complete anterior and posterior contours.
 // The kneecap is already included in the front contour. All layers share this profile.
@@ -6595,7 +6598,7 @@ const footParts=legs.map(leg=>{
   .replace('vec2 finishUV=vUv;','vec2 finishUV=stockingUV;')
   .replace('vec2 du=dFdx(vUv),dv=dFdy(vUv);','vec2 du=dFdx(stockingUV),dv=dFdy(stockingUV);')
   .replace('float rib=band(vUv.x*189.+.13*cos(tau*vUv.y*82.));','float rib=band(stockingUV.x*189.+.13*cos(tau*stockingUV.y*82.));')
-  .replace('float base=.246','float toeReinforcement=(1.-smoothstep(.12,.19,vUv.y))*.092; float base=.246+toeReinforcement');
+  .replace('float base=min(1.,.246','float toeReinforcement=(1.-smoothstep(.12,.19,vUv.y))*.092; float base=min(1.,.246+toeReinforcement');
  const dmg=damageSurface(768,640),mat=surfaceMaterial(footStocking,{...leg.uniforms,integrity:{value:dmg.texture}},{transparent:true,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:false});
  mat.vertexShader='attribute float footCourse; varying float knitCourse;\n'+clothVertex.replace('elongation=stretch;',`knitCourse=footCourse; elongation=stretch+length(toePull)*3.2*exp(-dot(position-pullCenter,position-pullCenter)/.041);`);
  const cloth=new THREE.Mesh(geo,mat);body.add(skin,cloth);cloth.renderOrder=leg.cloth.renderOrder;
@@ -6997,7 +7000,7 @@ function syncFabric(){
  if(outfit.rgb)skirtUniforms.panelDye.value.fromArray(outfit.rgb).multiplyScalar(1/255);
  const tint=dyes[fabric.shade][1];skirtUniforms.tintReference.value=tint?(.24*base[0]+.63*base[1]+.13*base[2])/255:0;
  if(tint)skirtUniforms.panelTint.value.fromArray(tint).multiplyScalar(1/255);
- skirtPile.visible=![4,7].includes(fabric.skirt);
+ skirtPile.visible=skirtOn.value>.5&&![4,7].includes(fabric.skirt);
  if(wardrobe.skirts[fabric.skirt].map)skirtUniforms.tartanTile.value=wardrobe.skirts[fabric.skirt].map;
  for(const key of ['color','skirt','dye','cut','shade']){
   document.querySelectorAll('[data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset[key]===fabric[key])));
@@ -7163,6 +7166,32 @@ choiceButtons($('#shadeChoices'),dyes,'shade',i=>{
 });
 buildSwatches($('#stockingSwatches'),wardrobe.stockings,'color');
 buildSwatches($('#skirtSwatches'),wardrobe.skirts,'skirt');
+// Local build: a colour picker re-dyes the 自訂色 preset live. Stocking dye and skirt shade share the table.
+(function(){
+ const idx=dyes.findIndex(d=>d[0]==='自訂色');if(idx<0)return;
+ const inp=document.createElement('input');inp.type='color';inp.value='#ccaa96';inp.setAttribute('aria-label','自訂色');
+ inp.style.cssText='grid-column:1/-1;width:100%;height:30px;border:1px solid #c5cec1;border-radius:6px;background:none;cursor:pointer;padding:0;margin:0';
+ inp.addEventListener('input',e=>{
+  const h=e.target.value,rgb=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  dyes[idx][1]=rgb;
+  for(const b of document.querySelectorAll(`[data-dye="${idx}"],[data-shade="${idx}"]`))b.style.setProperty('--dye','rgb('+rgb.join(',')+')');
+  if(fabric.dye!==idx){fabric.dye=idx;if(bareSkin)setBare(false);}
+  for(const b of document.querySelectorAll('[data-color]'))paintSwatch(b.querySelector('canvas'),wardrobe.stockings[+b.dataset.color],false,+b.dataset.color);
+  if(fabric.shade===idx)for(const b of document.querySelectorAll('[data-skirt]'))paintSwatch(b.querySelector('canvas'),wardrobe.skirts[+b.dataset.skirt],true,+b.dataset.skirt);
+  syncFabric();
+ });
+ document.querySelector('#dyeChoices').append(inp);
+})();
+// Local build: the skirt switch hides the skirt meshes, drops the hem shadow (skirtOn)
+// and pauses the skirt simulation. Raycasts already skip invisible meshes in surfaceHit/zoomAnchor.
+(function(){
+ const cb=$('#skirtToggle');
+ cb.addEventListener('change',()=>{
+  skirt.visible=cb.checked;skirtPile.visible=cb.checked&&![4,7].includes(fabric.skirt);hemFacing.visible=cb.checked;waistband.visible=cb.checked;
+  skirtOn.value=cb.checked?1:0;
+  if(!cb.checked){release();parkPatch();clearTouch();}
+ });
+})();
 for(const key of ['denier','elastic'])$('#'+key).addEventListener('input',e=>{fabric[key]=+e.target.value;syncFabric();});
 syncFabric();
 function toast(msg){clearTimeout(toastTimer);const box=$('#toast');box.textContent=msg;box.classList.add('show');toastTimer=setTimeout(()=>box.classList.remove('show'),1300);}
@@ -8245,7 +8274,7 @@ function animate(ms){
  const windTime=(ms-windEpoch)*.001;
  while(accumulator>=step){
   dressHull.clear();physics(step);
-  drape.step(step,grab,Math.max(0,windTime-accumulator+step),stillAir.checked ? 0 : (reduced ? .32 : 1));
+  if(skirt.visible)drape.step(step,grab,Math.max(0,windTime-accumulator+step),stillAir.checked ? 0 : (reduced ? .32 : 1));
   accumulator-=step;
  }
  drape.flush();
